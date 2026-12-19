@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ Sangam hero</title>
+<meta name="claude:search" content="A website hero section for DJ Sangam with a large 3D disco ball made of neon photo tiles that spins on its own and can be dragged to rotate. Dark night-club look with navigation, a big title, booking buttons and an option to put your own photos on the ball. Similar to a rotating photo sphere or mirror-ball gallery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07060b;--ink:#f4f1ff;--mute:#a9a3c4;--teal:#3fe0d0;--violet:#7b3cff;--hot:#ff3b5c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+header{position:absolute;inset:0 0 auto;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,4vw,48px)}
+.logo{font:28px/1 Anton,Impact,sans-serif;letter-spacing:.02em}
+.logo b{color:var(--teal);font-weight:400}
+nav{display:flex;gap:clamp(12px,2.4vw,32px);font-weight:500;color:var(--mute)}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;overflow:hidden;padding:96px clamp(16px,4vw,48px) 48px;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;right:-10%;top:50%;width:min(90vw,900px);aspect-ratio:1;transform:translateY(-50%);background:radial-gradient(circle,rgba(123,60,255,.35),rgba(63,224,208,.12) 40%,transparent 68%);filter:blur(10px)}
+.copy{position:relative;z-index:2;max-width:560px}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid rgba(255,255,255,.18);border-radius:99px;color:var(--mute);font-size:14px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 10px var(--hot);animation:pulse 1.2s infinite}
+h1{font:clamp(64px,11vw,150px)/.9 Anton,Impact,sans-serif;margin:18px 0 18px;letter-spacing:.01em;text-transform:uppercase}
+h1 span{display:block;-webkit-text-stroke:2px var(--ink);color:transparent}
+.copy p{font-size:clamp(16px,1.6vw,19px);color:var(--mute);margin:0 0 28px;max-width:44ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;font-weight:700;border:0;cursor:pointer;font:700 16px Outfit,sans-serif}
+.btn.main{background:var(--teal);color:#07060b}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.btn:hover{filter:brightness(1.12)}
+.btn:focus-visible,nav a:focus-visible,label:focus-within{outline:2px solid var(--teal);outline-offset:3px}
+.stats{display:flex;gap:28px;margin-top:40px;flex-wrap:wrap}
+.stats div{font-size:14px;color:var(--mute)}
+.stats b{display:block;font:34px/1 Anton,sans-serif;color:var(--ink)}
+.ball{position:relative;height:min(82vh,760px);cursor:grab;touch-action:pan-y}
+.ball:active{cursor:grabbing}
+.ball canvas{display:block;width:100%;height:100%}
+.hint{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mute);pointer-events:none;white-space:nowrap}
+.own{position:absolute;right:clamp(16px,4vw,48px);bottom:20px;z-index:3;font-size:13px;color:var(--mute);cursor:pointer;padding:10px 14px;border-radius:99px;background:rgba(255,255,255,.06)}
+.own:hover{color:var(--ink)}
+.own input{position:absolute;opacity:0;width:1px;height:1px}
+.note{position:absolute;left:clamp(16px,4vw,48px);bottom:20px;font-size:13px;color:#6f6a88;z-index:3}
+@keyframes pulse{50%{opacity:.35}}
+@media(max-width:900px){
+ nav{display:none}
+ .hero{grid-template-columns:minmax(0,1fr);padding-top:80px;align-content:start}
+ .ball{order:-1;height:min(58vh,520px);margin-inline:-16px}
+ .copy{text-align:center;margin-inline:auto;margin-top:12px}
+ .copy p{margin-inline:auto}.cta,.stats{justify-content:center}
+ .hero::before{right:auto;left:50%;top:32%;transform:translate(-50%,-50%)}
+ .note{position:static;display:block;text-align:center;margin-top:28px}
+ .own{position:static;display:block;width:max-content;margin:12px auto 0}
+}
+@media(prefers-reduced-motion:reduce){.tag i{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#">DJ <b>SANGAM</b></a>
+  <nav><a href="#">Home</a><a href="#">Mixes</a><a href="#">Events</a><a href="#">Gallery</a><a href="#">Contact</a></nav>
+</header>
+
+<section class="hero">
+  <div class="copy">
+    <span class="tag"><i></i>Now booking 2027 dates</span>
+    <h1>DJ<span>Sangam</span></h1>
+    <p>Bollywood, Punjabi and house sets that keep the floor full from the first track to the last, for weddings, sangeet nights, clubs and private parties.</p>
+    <div class="cta">
+      <a class="btn main" href="#">Book a date</a>
+      <a class="btn ghost" href="#">Listen to mixes</a>
+    </div>
+    <div class="stats">
+      <div><b>Weddings</b>and sangeet</div>
+      <div><b>Clubs</b>and lounges</div>
+      <div><b>Private</b>parties</div>
+    </div>
+  </div>
+  <div class="ball" id="ball"><span class="hint">Drag to spin</span></div>
+  <label class="own">Put your photos on the ball<input type="file" id="pics" accept="image/*" multiple></label>
+  <span class="note">Sample text, replace with your own.</span>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const wrap = document.getElementById('ball');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+wrap.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+camera.position.z = 9;
+const ball = new THREE.Group();
+ball.rotation.x = 0.35;
+scene.add(ball);
+
+// ---------- tile art, drawn on canvas ----------
+const pal = [
+  ['#2a0d6e','#7b3cff'], ['#0f6f69','#3fe0d0'], ['#5a0715','#ff3b5c'],
+  ['#3b2a8f','#c9b8ff'], ['#0d3a4f','#7fd8ff'], ['#4a0a5e','#e04cff'],
+  ['#1a1033','#ff6a3d'], ['#123b36','#a7ffe9']
+];
+const W = 200, H = 260;
+function rr(c, x, y, w, h, r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+const motifs = [
+  c => { // vinyl
+    for(let r=78;r>20;r-=6){c.beginPath();c.arc(W/2,H/2,r,0,7);c.strokeStyle='rgba(255,255,255,'+(r%12?0.18:0.35)+')';c.lineWidth=2;c.stroke();}
+    c.fillStyle='rgba(255,255,255,.85)';c.beginPath();c.arc(W/2,H/2,18,0,7);c.fill();
+    c.fillStyle='#000';c.beginPath();c.arc(W/2,H/2,4,0,7);c.fill();
+  },
+  c => { // equalizer
+    c.fillStyle='rgba(255,255,255,.8)';
+    for(let i=0;i<9;i++){const h=30+Math.abs(Math.sin(i*1.7))*130;rr(c,22+i*18,H-40-h,11,h,4);c.fill();}
+  },
+  c => { // waveform
+    c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=3;c.beginPath();
+    for(let x=10;x<W-10;x+=4){const a=Math.sin(x*.09)*Math.sin(x*.023)*70;c.moveTo(x,H/2-a);c.lineTo(x,H/2+a);}
+    c.stroke();
+  },
+  c => { // headphones
+    c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=10;c.lineCap='round';
+    c.beginPath();c.arc(W/2,H/2+10,62,Math.PI,0);c.stroke();
+    c.fillStyle='rgba(255,255,255,.85)';rr(c,W/2-78,H/2+5,28,56,12);c.fill();rr(c,W/2+50,H/2+5,28,56,12);c.fill();
+  },
+  c => { // crowd hands
+    c.fillStyle='rgba(0,0,0,.55)';
+    for(let i=0;i<7;i++){const x=12+i*28,h=60+((i*37)%50);c.beginPath();c.ellipse(x+10,H-h-8,9,12,0,0,7);c.fill();c.fillRect(x+4,H-h,12,h);}
+    c.fillStyle='rgba(0,0,0,.65)';c.fillRect(0,H-40,W,40);
+  },
+  c => { // light beams
+    c.globalCompositeOperation='lighter';
+    for(let i=0;i<5;i++){const g=c.createLinearGradient(W/2,0,W/2,H);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.beginPath();c.moveTo(W/2,-10);c.lineTo(-40+i*70,H);c.lineTo(-10+i*70,H);c.closePath();c.fill();}
+    c.globalCompositeOperation='source-over';
+  },
+  c => { // mic
+    c.fillStyle='rgba(255,255,255,.85)';rr(c,W/2-24,52,48,86,24);c.fill();
+    c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=7;c.beginPath();c.arc(W/2,108,40,0,Math.PI);c.stroke();
+    c.fillRect(W/2-4,148,8,40);c.fillRect(W/2-30,186,60,8);
+  },
+  c => { // wordmark
+    c.fillStyle='rgba(255,255,255,.92)';c.textAlign='center';
+    c.font='64px Anton, Impact, sans-serif';c.fillText('DJ',W/2,H/2-6);
+    c.font='34px Anton, Impact, sans-serif';c.fillText('SANGAM',W/2,H/2+36);
+  },
+  c => { // disco grid
+    for(let y=0;y<H;y+=20)for(let x=0;x<W;x+=20){c.fillStyle='rgba(255,255,255,'+(0.08+((x*7+y*13)%9)/18)+')';c.fillRect(x+2,y+2,16,16);}
+  },
+  c => { // turntable deck
+    c.fillStyle='rgba(0,0,0,.45)';rr(c,20,40,W-40,H-80,14);c.fill();
+    c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=4;c.beginPath();c.arc(W/2-6,H/2,52,0,7);c.stroke();
+    c.beginPath();c.arc(W/2-6,H/2,8,0,7);c.stroke();
+    c.lineWidth=6;c.beginPath();c.moveTo(W-40,60);c.lineTo(W-44,H/2+20);c.lineTo(W/2+20,H/2+30);c.stroke();
+  }
+];
+function makeTile(i){
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const [a,b]=pal[i%pal.length];
+  rr(c,0,0,W,H,22);c.save();c.clip();
+  const g=c.createLinearGradient(0,H,W,0);g.addColorStop(0,a);g.addColorStop(1,b);c.fillStyle=g;c.fillRect(0,0,W,H);
+  const s=c.createRadialGradient(W*.3,H*.2,0,W*.3,H*.2,W);s.addColorStop(0,'rgba(255,255,255,.35)');s.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=s;c.fillRect(0,0,W,H);
+  motifs[(i*3+Math.floor(i/pal.length))%motifs.length](c);
+  c.restore();
+  const t=new THREE.CanvasTexture(cv);t.anisotropy=4;return t;
+}
+let textures=[];
+const mats=[];
+function buildTextures(){textures=Array.from({length:40},(_,i)=>makeTile(i));}
+
+// ---------- sphere of tiles ----------
+const R=2.6, rows=15, tileH=(Math.PI*R/rows)*0.86;
+const geo=new THREE.PlaneGeometry(tileH*0.78,tileH);
+const tiles=[];
+for(let r=0;r<rows;r++){
+  const lat=-Math.PI/2+(r+0.5)*Math.PI/rows;
+  const ring=Math.cos(lat)*2*Math.PI*R;
+  const n=Math.max(4,Math.floor(ring/(tileH*0.92)));
+  for(let k=0;k<n;k++){
+    const lon=(k+(r%2)*0.5)/n*Math.PI*2;
+    const m=new THREE.Mesh(geo);
+    m.position.set(R*Math.cos(lat)*Math.sin(lon),R*Math.sin(lat),R*Math.cos(lat)*Math.cos(lon));
+    m.lookAt(m.position.clone().multiplyScalar(2));
+    m.rotateZ((Math.random()-.5)*0.25);
+    ball.add(m);tiles.push(m);
+  }
+}
+function skin(list){
+  tiles.forEach((m,i)=>{
+    const tex=list[(i*7+Math.floor(i/5))%list.length];
+    if(m.material&&m.material.dispose)m.material.dispose();
+    m.material=new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide,alphaTest:.05});
+  });
+}
+
+// ---------- size ----------
+function size(){
+  const w=wrap.clientWidth,h=wrap.clientHeight;
+  renderer.setSize(w,h,false);camera.aspect=w/h;
+  camera.position.z=w/h<1.1?10/(w/h):9;
+  camera.updateProjectionMatrix();
+}
+const ro=new ResizeObserver(size);ro.observe(wrap);
+
+// ---------- drag with inertia ----------
+let vx=0, vy=reduce?0:0.0035, dragging=false, px=0, py=0;
+const idle=reduce?0:0.0035;
+wrap.addEventListener('pointerdown',e=>{dragging=true;px=e.clientX;py=e.clientY;wrap.setPointerCapture(e.pointerId);});
+wrap.addEventListener('pointermove',e=>{
+  if(!dragging)return;
+  const dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;
+  vy=dx*0.005;vx=dy*0.005;
+  ball.rotation.y+=vy;ball.rotation.x+=vx;
+});
+const up=()=>{dragging=false;};
+wrap.addEventListener('pointerup',up);wrap.addEventListener('pointercancel',up);
+
+function loop(){
+  if(!dragging){
+    ball.rotation.y+=vy;ball.rotation.x+=vx;
+    vy+=(idle-vy)*0.03;vx*=0.95;
+    ball.rotation.x+=(0.35-ball.rotation.x)*0.01;
+  }
+  renderer.render(scene,camera);
+  requestAnimationFrame(loop);
+}
+
+// ---------- your own photos ----------
+document.getElementById('pics').addEventListener('change',e=>{
+  const files=[...e.target.files].slice(0,60);if(!files.length)return;
+  const loader=new THREE.TextureLoader();const out=[];let left=files.length;
+  files.forEach(f=>{
+    const url=URL.createObjectURL(f);
+    const img=new Image();
+    img.onload=()=>{
+      const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+      rr(c,0,0,W,H,22);c.clip();
+      const s=Math.max(W/img.width,H/img.height);c.drawImage(img,(W-img.width*s)/2,(H-img.height*s)/2,img.width*s,img.height*s);
+      const t=new THREE.CanvasTexture(cv);out.push(t);URL.revokeObjectURL(url);
+      if(--left===0)skin(out.concat(textures.slice(0,Math.max(0,8-out.length))));
+    };
+    img.onerror=()=>{if(--left===0&&out.length)skin(out);};
+    img.src=url;
+  });
+});
+
+const start=()=>{buildTextures();skin(textures);size();loop();};
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start);
+}
+</script>
+</body>
+</html>
