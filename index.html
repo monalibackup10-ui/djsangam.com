@@ -4,98 +4,108 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DJ Sangam hero</title>
-<meta name="claude:search" content="A website hero section for DJ Sangam with a large 3D disco ball made of neon photo tiles that spins on its own and can be dragged to rotate. Dark night-club look with navigation, a big title, booking buttons and an option to put your own photos on the ball. Similar to a rotating photo sphere or mirror-ball gallery.">
+<meta name="claude:search" content="A website hero section for DJ Sangam in the style of a modern athlete portfolio: stacked logo, centre monogram, booking and menu buttons on a pale swirled background. A large 3D disco ball of neon tiles sits in the middle in black and white, and moving the cursor paints the colour back in with a trail that heals over. It can be dragged to spin and you can swap in your own two photos for a photo reveal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Serif+Display&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#07060b;--ink:#f4f1ff;--mute:#a9a3c4;--teal:#3fe0d0;--violet:#7b3cff;--hot:#ff3b5c}
+:root{color-scheme:light;--bg:#f3f2ee;--blob:#e6e4de;--ink:#121212;--mute:#6d6b66;--acc:#3fe0d0;--hot:#ff3b5c}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
-header{position:absolute;inset:0 0 auto;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,4vw,48px)}
-.logo{font:28px/1 Anton,Impact,sans-serif;letter-spacing:.02em}
-.logo b{color:var(--teal);font-weight:400}
-nav{display:flex;gap:clamp(12px,2.4vw,32px);font-weight:500;color:var(--mute)}
-nav a:hover,nav a:focus-visible{color:var(--ink)}
-.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;overflow:hidden;padding:96px clamp(16px,4vw,48px) 48px;isolation:isolate}
-.hero::before{content:"";position:absolute;z-index:-1;right:-10%;top:50%;width:min(90vw,900px);aspect-ratio:1;transform:translateY(-50%);background:radial-gradient(circle,rgba(123,60,255,.35),rgba(63,224,208,.12) 40%,transparent 68%);filter:blur(10px)}
-.copy{position:relative;z-index:2;max-width:560px}
-.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid rgba(255,255,255,.18);border-radius:99px;color:var(--mute);font-size:14px}
-.tag i{width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 10px var(--hot);animation:pulse 1.2s infinite}
-h1{font:clamp(64px,11vw,150px)/.9 Anton,Impact,sans-serif;margin:18px 0 18px;letter-spacing:.01em;text-transform:uppercase}
-h1 span{display:block;-webkit-text-stroke:2px var(--ink);color:transparent}
-.copy p{font-size:clamp(16px,1.6vw,19px);color:var(--mute);margin:0 0 28px;max-width:44ch}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;font-weight:700;border:0;cursor:pointer;font:700 16px Outfit,sans-serif}
-.btn.main{background:var(--teal);color:#07060b}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
-.btn:hover{filter:brightness(1.12)}
-.btn:focus-visible,nav a:focus-visible,label:focus-within{outline:2px solid var(--teal);outline-offset:3px}
-.stats{display:flex;gap:28px;margin-top:40px;flex-wrap:wrap}
-.stats div{font-size:14px;color:var(--mute)}
-.stats b{display:block;font:34px/1 Anton,sans-serif;color:var(--ink)}
-.ball{position:relative;height:min(82vh,760px);cursor:grab;touch-action:pan-y}
-.ball:active{cursor:grabbing}
-.ball canvas{display:block;width:100%;height:100%}
-.hint{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mute);pointer-events:none;white-space:nowrap}
-.own{position:absolute;right:clamp(16px,4vw,48px);bottom:20px;z-index:3;font-size:13px;color:var(--mute);cursor:pointer;padding:10px 14px;border-radius:99px;background:rgba(255,255,255,.06)}
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;isolation:isolate}
+#bg,#stage,#mask{position:absolute;inset:0;width:100%;height:100%;display:block}
+#bg{z-index:-2}
+#stage{z-index:0}
+#mask{z-index:1;filter:grayscale(1) contrast(1.05) brightness(1.08);pointer-events:none}
+.hit{position:absolute;inset:0;z-index:2;cursor:none;touch-action:pan-y}
+header{position:absolute;inset:0 0 auto;z-index:4;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;padding:18px clamp(16px,3vw,40px);pointer-events:none}
+header>*{pointer-events:auto}
+.logo{display:block;width:max-content}
+.logo span{display:block;line-height:.8;font:clamp(26px,3vw,36px)/.8 "DM Serif Display",Georgia,serif;letter-spacing:.01em}
+.logo b{display:block;font:clamp(26px,3vw,36px)/1 "Archivo Black",Impact,sans-serif;letter-spacing:-.01em}
+.mono{font:30px/1 "Archivo Black",sans-serif;letter-spacing:-.08em;transform:skewX(-10deg);margin-top:6px}
+.mono i{font-style:normal;color:var(--hot)}
+.right{justify-self:end;display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px;border-radius:8px;font:15px "Archivo Black",sans-serif;letter-spacing:.02em;border:0;cursor:pointer;color:var(--ink)}
+.book{background:var(--acc)}
+.menu{width:48px;padding:0;justify-content:center;background:transparent;box-shadow:inset 0 0 0 2px var(--ink)}
+.menu svg,.book svg{width:20px;height:20px}
+.btn:hover{filter:brightness(1.06)}
+.btn:focus-visible,a:focus-visible,label:focus-within{outline:2px solid var(--ink);outline-offset:3px}
+.card{position:absolute;left:clamp(16px,3vw,40px);bottom:24px;z-index:4;width:112px;background:var(--bg);border:1.5px solid var(--ink);border-radius:10px;padding:10px;font-size:11px;line-height:1.25;text-align:center}
+.card small{display:block;text-align:left;font:10px "Archivo Black",sans-serif;margin-bottom:8px}
+.card .disc{width:56px;height:56px;margin:0 auto 6px;border-radius:50%;background:repeating-radial-gradient(circle,#121212 0 2px,#2a2a2a 2px 4px);position:relative}
+.card .disc::after{content:"";position:absolute;inset:20px;border-radius:50%;background:var(--hot)}
+.card b{display:block;font:12px "Archivo Black",sans-serif;margin:6px 0 2px;border-top:1px solid #0003;padding-top:6px}
+.side{position:absolute;right:clamp(16px,3vw,40px);bottom:24px;z-index:4;max-width:260px;text-align:right}
+.side p{margin:0 0 12px;font-size:15px;color:var(--mute)}
+.side .tags{font:clamp(18px,2vw,24px)/1.05 "Archivo Black",sans-serif;margin-bottom:12px}
+.own{display:inline-block;font-size:13px;color:var(--mute);cursor:pointer;padding:8px 12px;border-radius:99px;background:#0000000d;margin-left:6px;margin-top:6px}
 .own:hover{color:var(--ink)}
 .own input{position:absolute;opacity:0;width:1px;height:1px}
-.note{position:absolute;left:clamp(16px,4vw,48px);bottom:20px;font-size:13px;color:#6f6a88;z-index:3}
-@keyframes pulse{50%{opacity:.35}}
-@media(max-width:900px){
- nav{display:none}
- .hero{grid-template-columns:minmax(0,1fr);padding-top:80px;align-content:start}
- .ball{order:-1;height:min(58vh,520px);margin-inline:-16px}
- .copy{text-align:center;margin-inline:auto;margin-top:12px}
- .copy p{margin-inline:auto}.cta,.stats{justify-content:center}
- .hero::before{right:auto;left:50%;top:32%;transform:translate(-50%,-50%)}
- .note{position:static;display:block;text-align:center;margin-top:28px}
- .own{position:static;display:block;width:max-content;margin:12px auto 0}
+.cursor{position:absolute;z-index:3;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid var(--ink);pointer-events:none;opacity:0;transition:opacity .2s}
+.hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:3;font-size:13px;color:var(--mute);pointer-events:none;white-space:nowrap}
+.note{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);z-index:4;font-size:12px;color:#99968f;white-space:nowrap}
+@media(max-width:760px){
+ .mono{display:none}header{grid-template-columns:1fr auto}
+ .book span{display:none}.book{width:48px;padding:0;justify-content:center}
+ .side{left:16px;right:16px;max-width:none;text-align:center;bottom:16px}
+ .side p{display:none}
+ .card{display:none}.hint{bottom:auto;top:96px}
+ .hit{cursor:auto}
 }
-@media(prefers-reduced-motion:reduce){.tag i{animation:none}}
 </style>
 </head>
 <body>
-<header>
-  <a class="logo" href="#">DJ <b>SANGAM</b></a>
-  <nav><a href="#">Home</a><a href="#">Mixes</a><a href="#">Events</a><a href="#">Gallery</a><a href="#">Contact</a></nav>
-</header>
+<section class="hero" id="hero">
+  <canvas id="bg"></canvas>
+  <div id="stage"></div>
+  <canvas id="mask"></canvas>
+  <div class="hit" id="hit"></div>
+  <div class="cursor" id="cur"></div>
 
-<section class="hero">
-  <div class="copy">
-    <span class="tag"><i></i>Now booking 2027 dates</span>
-    <h1>DJ<span>Sangam</span></h1>
-    <p>Bollywood, Punjabi and house sets that keep the floor full from the first track to the last, for weddings, sangeet nights, clubs and private parties.</p>
-    <div class="cta">
-      <a class="btn main" href="#">Book a date</a>
-      <a class="btn ghost" href="#">Listen to mixes</a>
+  <header>
+    <a class="logo" href="#" aria-label="DJ Sangam home"><span>DJ</span><b>SANGAM</b></a>
+    <div class="mono" aria-hidden="true">D<i>S</i></div>
+    <div class="right">
+      <a class="btn book" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>BOOK</span></a>
+      <button class="btn menu" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 9h16M10 15h10"/></svg></button>
     </div>
-    <div class="stats">
-      <div><b>Weddings</b>and sangeet</div>
-      <div><b>Clubs</b>and lounges</div>
-      <div><b>Private</b>parties</div>
-    </div>
+  </header>
+
+  <span class="hint" id="hint">Move over the ball to bring the colour back</span>
+
+  <div class="card">
+    <small>NEXT GIG</small>
+    <div class="disc"></div>
+    Sangeet night
+    <b>SAT 27 DEC</b>
   </div>
-  <div class="ball" id="ball"><span class="hint">Drag to spin</span></div>
-  <label class="own">Put your photos on the ball<input type="file" id="pics" accept="image/*" multiple></label>
-  <span class="note">Sample text, replace with your own.</span>
+
+  <div class="side">
+    <div class="tags">Bollywood<br>Punjabi<br>House</div>
+    <p>Sets for weddings, sangeet nights, clubs and private parties.</p>
+    <label class="own">Top photo<input type="file" id="picTop" accept="image/*"></label><label class="own">Reveal photo<input type="file" id="picUnder" accept="image/*"></label>
+  </div>
+  <span class="note">Sample text and gig, replace with your own.</span>
 </section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const wrap = document.getElementById('ball');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hero=document.getElementById('hero'), stage=document.getElementById('stage'), hit=document.getElementById('hit');
+const mask=document.getElementById('mask'), mx=mask.getContext('2d'), cur=document.getElementById('cur');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-wrap.prepend(renderer.domElement);
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-camera.position.z = 9;
-const ball = new THREE.Group();
-ball.rotation.x = 0.35;
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+stage.appendChild(renderer.domElement);
+renderer.domElement.style.cssText='width:100%;height:100%;display:block';
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(35,1,0.1,100);
+camera.position.z=9;
+const ball=new THREE.Group();
+ball.rotation.x=0.35;
 scene.add(ball);
 
 // ---------- tile art, drawn on canvas ----------
@@ -195,56 +205,131 @@ function skin(list){
   });
 }
 
-// ---------- size ----------
-function size(){
-  const w=wrap.clientWidth,h=wrap.clientHeight;
-  renderer.setSize(w,h,false);camera.aspect=w/h;
-  camera.position.z=w/h<1.1?10/(w/h):9;
-  camera.updateProjectionMatrix();
-}
-const ro=new ResizeObserver(size);ro.observe(wrap);
 
-// ---------- drag with inertia ----------
-let vx=0, vy=reduce?0:0.0035, dragging=false, px=0, py=0;
-const idle=reduce?0:0.0035;
-wrap.addEventListener('pointerdown',e=>{dragging=true;px=e.clientX;py=e.clientY;wrap.setPointerCapture(e.pointerId);});
-wrap.addEventListener('pointermove',e=>{
+// ---------- pale swirl background ----------
+function drawBg(){
+  const c=document.getElementById('bg'),w=hero.clientWidth,h=hero.clientHeight,d=Math.min(devicePixelRatio,2);
+  c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d);
+  const css=getComputedStyle(document.documentElement);
+  g.fillStyle=css.getPropertyValue('--bg');g.fillRect(0,0,w,h);
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let b=0;b<9;b++){
+    const cx=rnd()*w,cy=rnd()*h,base=80+rnd()*220,ph=rnd()*6;
+    for(let ring=5;ring>0;ring--){
+      g.beginPath();
+      for(let a=0;a<=Math.PI*2+.01;a+=.05){
+        const r=base*ring/5*(1+.28*Math.sin(a*3+ph)+.15*Math.sin(a*5-ph*2));
+        const x=cx+Math.cos(a)*r*1.4,y=cy+Math.sin(a)*r;
+        a?g.lineTo(x,y):g.moveTo(x,y);
+      }
+      g.closePath();
+      g.fillStyle=ring%2?css.getPropertyValue('--blob'):css.getPropertyValue('--bg');g.fill();
+      g.strokeStyle='rgba(0,0,0,.035)';g.lineWidth=1;g.stroke();
+    }
+  }
+}
+
+// ---------- size ----------
+let W2=0,H2=0;
+function size(){
+  W2=hero.clientWidth;H2=hero.clientHeight;
+  renderer.setSize(W2,H2,false);camera.aspect=W2/H2;
+  camera.position.z=W2/H2<1.1?8.6/(W2/H2):10.5;
+  camera.updateProjectionMatrix();
+  const d=Math.min(devicePixelRatio,2);mask.width=W2*d;mask.height=H2*d;
+  drawBg();
+}
+const ro=new ResizeObserver(size);ro.observe(hero);
+
+// ---------- brush trail that heals ----------
+const trail=[];let last=null,lastReal=-9e9;
+function addPoint(x,y){
+  const now=performance.now();
+  if(last){const dx=x-last.x,dy=y-last.y,dist=Math.hypot(dx,dy),steps=Math.ceil(dist/14);
+    for(let i=1;i<=steps;i++)trail.push({x:last.x+dx*i/steps,y:last.y+dy*i/steps,t:now,s:Math.random()});}
+  else trail.push({x,y,t:now,s:Math.random()});
+  last={x,y};
+}
+const LIFE=1300;
+function brushR(){return Math.max(60,Math.min(W2,H2)*.13);}
+
+// ---------- drag to spin, hover to reveal ----------
+let vx=0,vy=reduce?0:0.003,dragging=false,px=0,py=0;
+const idle=reduce?0:0.003;
+const pos=e=>{const r=hero.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
+hit.addEventListener('pointerdown',e=>{dragging=true;px=e.clientX;py=e.clientY;hit.setPointerCapture(e.pointerId);});
+hit.addEventListener('pointermove',e=>{
+  const [x,y]=pos(e);cur.style.left=x+'px';cur.style.top=y+'px';cur.style.opacity=e.pointerType==='mouse'?1:0;
+  lastReal=performance.now();addPoint(x,y);document.getElementById('hint').style.opacity=0;
   if(!dragging)return;
   const dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;
-  vy=dx*0.005;vx=dy*0.005;
-  ball.rotation.y+=vy;ball.rotation.x+=vx;
+  vy=dx*0.005;vx=dy*0.005;ball.rotation.y+=vy;ball.rotation.x+=vx;
 });
 const up=()=>{dragging=false;};
-wrap.addEventListener('pointerup',up);wrap.addEventListener('pointercancel',up);
+hit.addEventListener('pointerup',up);hit.addEventListener('pointercancel',up);
+hit.addEventListener('pointerleave',()=>{last=null;cur.style.opacity=0;});
 
+// ---------- photo mode ----------
+const photos={top:null,under:null};
+const photoPlane={};
+function loadPhoto(file,key){
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{photos[key]=img;URL.revokeObjectURL(url);};
+  img.src=url;
+}
+document.getElementById('picTop').addEventListener('change',e=>e.target.files[0]&&loadPhoto(e.target.files[0],'top'));
+document.getElementById('picUnder').addEventListener('change',e=>e.target.files[0]&&loadPhoto(e.target.files[0],'under'));
+function cover(g,img,w,h){const s=Math.max(w/img.width,h/img.height)*.92;const iw=img.width*s,ih=img.height*s;g.drawImage(img,(w-iw)/2,h-ih,iw,ih);}
+
+const photoCanvas=document.createElement('canvas');
 function loop(){
   if(!dragging){
     ball.rotation.y+=vy;ball.rotation.x+=vx;
     vy+=(idle-vy)*0.03;vx*=0.95;
     ball.rotation.x+=(0.35-ball.rotation.x)*0.01;
   }
-  renderer.render(scene,camera);
+  autoBrush();
+  const d=mask.width/W2, photoMode=photos.top&&photos.under;
+  stage.style.visibility=photoMode?'hidden':'visible';
+  mask.style.filter=photoMode?'none':'';
+  mx.setTransform(1,0,0,1,0,0);mx.clearRect(0,0,mask.width,mask.height);
+  mx.globalCompositeOperation='source-over';
+  if(photoMode){
+    // under photo shown on stage via the mask canvas: draw under first, then top with holes
+    photoCanvas.width=mask.width;photoCanvas.height=mask.height;
+    const pg=photoCanvas.getContext('2d');cover(pg,photos.top,photoCanvas.width,photoCanvas.height);
+    cover(mx,photos.under,mask.width,mask.height);
+    pg.globalCompositeOperation='destination-out';
+    drawHoles(pg,d);
+    mx.drawImage(photoCanvas,0,0);
+  }else{
+    renderer.render(scene,camera);
+    mx.drawImage(renderer.domElement,0,0,mask.width,mask.height);
+    mx.globalCompositeOperation='destination-out';
+    drawHoles(mx,d);
+  }
   requestAnimationFrame(loop);
 }
-
-// ---------- your own photos ----------
-document.getElementById('pics').addEventListener('change',e=>{
-  const files=[...e.target.files].slice(0,60);if(!files.length)return;
-  const loader=new THREE.TextureLoader();const out=[];let left=files.length;
-  files.forEach(f=>{
-    const url=URL.createObjectURL(f);
-    const img=new Image();
-    img.onload=()=>{
-      const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
-      rr(c,0,0,W,H,22);c.clip();
-      const s=Math.max(W/img.width,H/img.height);c.drawImage(img,(W-img.width*s)/2,(H-img.height*s)/2,img.width*s,img.height*s);
-      const t=new THREE.CanvasTexture(cv);out.push(t);URL.revokeObjectURL(url);
-      if(--left===0)skin(out.concat(textures.slice(0,Math.max(0,8-out.length))));
-    };
-    img.onerror=()=>{if(--left===0&&out.length)skin(out);};
-    img.src=url;
-  });
-});
+let autoOn=false;
+function autoBrush(){
+  const now=performance.now();
+  if(reduce||now-lastReal<2500){if(autoOn){autoOn=false;last=null;}return;}
+  if(!autoOn){autoOn=true;last=null;}
+  const t=now/1000,r=Math.min(W2,H2)*.22;
+  addPoint(W2/2+Math.sin(t*.9)*r*1.2,H2*.52+Math.sin(t*1.7+1)*r*.8);
+}
+function drawHoles(g,d){
+  const now=performance.now(),R=brushR();
+  while(trail.length&&now-trail[0].t>LIFE)trail.shift();
+  g.setTransform(d,0,0,d,0,0);
+  for(const p of trail){
+    const k=1-(now-p.t)/LIFE, r=R*(.35+.65*Math.sqrt(k))*(.85+.3*p.s);
+    g.beginPath();
+    for(let a=0;a<=6.3;a+=.5){const rr=r*(1+.12*Math.sin(a*3+p.s*9));a?g.lineTo(p.x+Math.cos(a)*rr,p.y+Math.sin(a)*rr):g.moveTo(p.x+rr,p.y);}
+    g.closePath();g.fill();
+  }
+  g.setTransform(1,0,0,1,0,0);
+}
 
 const start=()=>{buildTextures();skin(textures);size();loop();};
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start);
